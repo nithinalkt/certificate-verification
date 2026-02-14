@@ -1,0 +1,21 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body text-center p-5">
+                    <h1 class="fw-bold text-primary">🚀 Welcome to <span class="text-info">BlockCertify</span></h1>
+                    <p class="lead text-muted">A Secure and Reliable Blockchain-Based Certificate Verification System</p>
+
+                    <div class="mt-4">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg rounded-pill px-4">Get Started</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg rounded-pill px-4 ms-3">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

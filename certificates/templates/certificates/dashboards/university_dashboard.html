@@ -1,0 +1,12 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-primary">🎓 Welcome, University!</h2>
+    <p class="lead">Manage certificates, approve students, and more.</p>
+
+    <div class="mt-4">
+        <a href="{% url 'issue_certificate' %}" class="btn btn-primary btn-lg">📜 Issue Certificate</a>
+    </div>
+</div>
+{% endblock %}

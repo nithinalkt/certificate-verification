@@ -1,0 +1,82 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        max-width: 800px;
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 40px auto;
+    }
+
+    .dashboard-title {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+    }
+
+    .student-card {
+        background: #f8f9fa;
+        border-left: 5px solid #007bff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    .student-card strong {
+        color: #333;
+    }
+
+</style>
+
+<div class="dashboard-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h2 class="dashboard-title">📌 Placement Cell Dashboard</h2>
+
+    <!-- Post a New Job -->
+    <a href="{% url 'post_job' %}" class="btn btn-primary btn-custom mb-3">📢 Post a Job</a>
+
+    <hr>
+
+    <!-- Students List -->
+    {% if students %}
+        <h3>🎓 Students in Your University</h3>
+        {% for student in students %}
+            <div class="student-card">
+                <strong>Name:</strong> {{ student.name }} <br>
+                <strong>Email:</strong> {{ student.email }} <br>
+                <a href="{% url 'view_certificates' student.user.id %}" class="btn btn-info btn-sm mt-2">📜 View Certificates</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No students found.</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- View Job Applications -->
+    <a href="{% url 'view_job_applications' %}" class="btn btn-success btn-custom">📄 View Job Applications</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-success shadow-sm p-4 rounded">
+        <h2 class="fw-bold">✅ Certificate Issued Successfully!</h2>
+        <p class="mt-3">Your certificate has been generated and stored securely on the blockchain.</p>
+
+        <div class="mt-3">
+            <p class="fw-bold">📜 Certificate Hash:</p>
+            <p class="text-monospace bg-light p-2 rounded">{{ certificate.certificate_hash }}</p>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'dashboard_redirect' %}" class="btn btn-primary">Go Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

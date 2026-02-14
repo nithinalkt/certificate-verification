@@ -1,0 +1,90 @@
+# ----------------------
+# Python cache files
+# ----------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ----------------------
+# Virtual environments
+# ----------------------
+venv/
+env/
+ENV/
+.venv/
+pip-wheel-metadata/
+
+# ----------------------
+# Django stuff
+# ----------------------
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# If using collectstatic output
+/static/
+
+# ----------------------
+# Environment variables
+# ----------------------
+.env
+.env.*
+*.local
+
+# ----------------------
+# Migrations (optional)
+# Keep migrations in apps, but ignore root-level if any
+# ----------------------
+# */migrations/
+# !*/migrations/__init__.py
+
+# ----------------------
+# IDE / Editor
+# ----------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----------------------
+# OS files
+# ----------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------
+# Build / packaging
+# ----------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ----------------------
+# Testing & coverage
+# ----------------------
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# ----------------------
+# Node (if using frontend tools)
+# ----------------------
+node_modules/
+npm-debug.log*
+
+# ----------------------
+# Celery / Redis
+# ----------------------
+celerybeat-schedule
+celerybeat.pid
+
+# ----------------------
+# Sentry / error logs
+# ----------------------
+*.log

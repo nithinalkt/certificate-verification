@@ -1,0 +1,49 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center">🔍 Certificate Verification Result</h2>
+
+    <div class="card shadow p-4 mt-3">
+        {% if valid %}
+            <!-- ✅ Success Message -->
+            <div class="alert alert-success text-center">
+                🎉 <strong>Valid Certificate!</strong> Issued by <strong>{{ certificate.university.user.username }}</strong> for <strong>{{ certificate.course_name }}</strong>.
+            </div>
+
+            <!-- ✅ Certificate Details -->
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>🎓 Student Name:</strong> {{ certificate.student.username }}</p>
+                    <p><strong>🆔 Registration Number:</strong> {{ certificate.reg_no }}</p>
+                    <p><strong>📖 Department:</strong> {{ certificate.department }}</p>
+                    <p><strong>📅 Academic Year:</strong> {{ certificate.academic_year }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>📚 Course Name:</strong> {{ certificate.course_name }}</p>
+                    <p><strong>📆 Join Date:</strong> {{ certificate.join_date }}</p>
+                    <p><strong>🎯 End Date:</strong> {{ certificate.end_date }}</p>
+                    <p><strong>⭐ CGPA:</strong> {{ certificate.cgpa }}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <p class="text-muted text-center"><strong>📜 Issue Date:</strong> {{ certificate.issue_date }}</p>
+
+            <!-- ✅ Download Certificate -->
+            <div class="text-center mt-3">
+                <a href="{% url 'generate_certificate_pdf' certificate.certificate_hash %}" class="btn btn-primary btn-lg">
+                    📥 Download Certificate PDF
+                </a>
+            </div>
+
+        {% else %}
+            <!-- ❌ Invalid Certificate -->
+            <div class="alert alert-danger text-center">
+                🚨 <strong>Invalid Certificate!</strong> No matching record found.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

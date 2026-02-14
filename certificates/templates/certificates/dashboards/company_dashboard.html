@@ -1,0 +1,55 @@
+{% extends 'certificates/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .dashboard-container {
+        max-width: 800px;
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 40px auto;
+    }
+
+    .dashboard-title {
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+    }
+
+    .verify-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h2 class="dashboard-title">🏢 Company Dashboard</h2>
+    <p>Welcome, <strong>{{ user.username }}</strong></p>
+
+    <hr>
+
+    <!-- ✅ Verify Certificates Section -->
+    <div class="verify-section">
+        <h4>🔍 Verify Certificates</h4>
+        <p>Ensure the authenticity of student certificates using blockchain verification.</p>
+        <a href="{% url 'verify_certificate' %}" class="btn btn-primary btn-custom">🔎 Verify Now</a>
+    </div>
+</div>
+
+{% endblock %}

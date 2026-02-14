@@ -1,0 +1,45 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+        <h2 class="fw-bold text-center mb-4">🔍 Verify Certificate</h2>
+
+        <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label"><strong>Enter Certificate Hash:</strong></label>
+                <input type="text" name="certificate_hash" class="form-control" placeholder="Enter Hash..." >
+            </div>
+
+            <p class="text-center fw-bold">OR</p>
+
+            <div class="mb-3 text-center">
+                <label class="form-label"><strong>Upload QR Code:</strong></label>
+                <input type="file" name="qr_code" class="form-control" accept="image/*" id="qrUpload">
+                <div class="mt-2">
+                    <img id="qrPreview" src="" class="img-thumbnail" width="200" style="display:none;">
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary mt-3">🔍 Verify</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById("qrUpload").addEventListener("change", function(event) {
+        let reader = new FileReader();
+        reader.onload = function() {
+            let img = document.getElementById("qrPreview");
+            img.src = reader.result;
+            img.style.display = "block";
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'certificates/base.html' %}
+{% block content %}
+<h2>Issue Certificate</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Issue Certificate</button>
+</form>
+{% endblock %}

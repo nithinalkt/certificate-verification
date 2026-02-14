@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate</title>
+</head>
+<body>
+    <h2>Certificate Verification</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="certificate_hash" placeholder="Enter Certificate Hash" required>
+        <button type="submit">Verify</button>
+    </form>
+
+    {% if result %}
+        <h3>Verification Result:</h3>
+        <p>{{ result }}</p>
+    {% endif %}
+</body>
+</html>

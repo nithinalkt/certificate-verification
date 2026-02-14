@@ -1,0 +1,102 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="text-center">Register</h2>
+    <form method="post" action="{% url 'register' %}">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+
+        <!-- University Form -->
+        <div id="university-form" style="display:none;">
+            <h4>University Details</h4>
+            {{ university_form.as_p }}
+        </div>
+
+        <!-- Student Form -->
+        <div id="student-form" style="display:none;">
+            <h4>Student Details</h4>
+            {{ student_form.as_p }}
+        </div>
+
+        <!-- Company Form -->
+        <div id="company-form" style="display:none;">
+            <h4>Company Details</h4>
+            {{ company_form.as_p }}
+        </div>
+
+        <!-- Placement Cell Form (Fixed ID) -->
+        <div id="placement_cell-form" style="display:none;">
+            <h4>Placement Cell Details</h4>
+            {{ placement_form.as_p }}
+        </div>
+
+        <button type="submit" class="btn btn-success">Register</button>
+
+        {% if user_form.errors %}
+            <div class="alert alert-danger">
+                <strong>Please fix the errors below:</strong>
+                {{ user_form.errors }}
+            </div>
+        {% endif %}
+
+        {% if university_form.errors %}
+            <div class="alert alert-danger">
+                <strong>University Form Errors:</strong>
+                {{ university_form.errors }}
+            </div>
+        {% endif %}
+
+        {% if student_form.errors %}
+            <div class="alert alert-danger">
+                <strong>Student Form Errors:</strong>
+                {{ student_form.errors }}
+            </div>
+        {% endif %}
+
+        {% if company_form.errors %}
+            <div class="alert alert-danger">
+                <strong>Company Form Errors:</strong>
+                {{ company_form.errors }}
+            </div>
+        {% endif %}
+
+        {% if placement_form.errors %}
+            <div class="alert alert-danger">
+                <strong>Placement Cell Form Errors:</strong>
+                {{ placement_form.errors }}
+            </div>
+        {% endif %}
+
+    </form>
+</div>
+
+<script>
+    function toggleForms() {
+        let forms = ["university-form", "student-form", "company-form", "placement_cell-form"];
+        let selectedRole = document.querySelector("select[name='role']").value;
+
+        forms.forEach(function(formId) {
+            let form = document.getElementById(formId);
+            if (formId.includes(selectedRole)) {
+                form.style.display = "block";
+                form.querySelectorAll("input, select, textarea").forEach(field => field.disabled = false);
+            } else {
+                form.style.display = "none";
+                form.querySelectorAll("input, select, textarea").forEach(field => field.disabled = true);
+            }
+        });
+    }
+
+    document.querySelector("select[name='role']").addEventListener("change", toggleForms);
+    window.onload = toggleForms;
+
+    // Ensure disabled fields are submitted
+    document.querySelector("form").addEventListener("submit", function(event) {
+        document.querySelectorAll("input, select, textarea").forEach(field => {
+            field.disabled = false; // Enable all fields before submission
+        });
+    });
+</script>
+
+{% endblock %}
